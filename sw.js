@@ -1,6 +1,6 @@
 // CLIK Receipts: 화면 파일만 보관한다 (인터넷이 없어도 열려서 찍을 수 있게). 영수증·GE 자료는 절대 보관하지 않음.
 // 화면 파일은 항상 인터넷에서 먼저 받고, 안 될 때만 보관본 → 새로 올리면 바로 바뀐다
-const CACHE = "clik-receipts-2.8.0";
+const CACHE = "clik-receipts-2.9.1";
 const FILES = ["./", "./index.html", "./app.js", "./app.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("clik-receipts-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
